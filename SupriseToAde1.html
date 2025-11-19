@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pesan Ulang Tahun Spesial Berurutan dengan Kejutan Hadiah!">
+    <title>Surprise Birthday (Hadiah!) 💖</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS Dasar & Container Utama */
+        body {
+            /* Ubah font-family untuk menyertakan Poppins */
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffe6f2, #ffb3d9); 
+            text-align: center;
+            padding: 50px 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            color: #333;
+            /* Transisi untuk background agar lebih halus */
+            transition: background 0.5s ease;
+        }
+        .container {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25); /* Shadow lebih menonjol */
+            max-width: 700px;
+            width: 100%;
+            /* Transisi untuk efek 'muncul' yang lebih baik */
+            transition: transform 0.3s ease-out;
+        }
+        h1 {
+            color: #ff69b4;
+            /* Gunakan Pacifico untuk judul yang lebih manis */
+            font-family: 'Pacifico', cursive; 
+            font-size: 3em; 
+            margin-bottom: 5px; /* Kurangi margin bawah */
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+        p {
+            font-weight: 300; /* Membuat teks biasa lebih ringan */
+        }
+        button {
+            background-color: #ff69b4;
+            color: white;
+            border: none;
+            padding: 14px 35px; /* Padding lebih besar */
+            border-radius: 50px;
+            font-size: 1.4em; /* Ukuran lebih besar */
+            cursor: pointer;
+            margin-top: 30px;
+            transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+            font-weight: 600; /* Font lebih tebal */
+            box-shadow: 0 4px 10px rgba(255, 105, 180, 0.4);
+        }
+        button:hover:not(:disabled) {
+            background-color: #e55c9f;
+            transform: scale(1.05);
+            box-shadow: 0 6px 15px rgba(255, 105, 180, 0.6);
+        }
+        button:disabled {
+            background-color: #ccc;
+            cursor: wait; /* Ubah kursor saat disable */
+        }
+
+        /* --- STYLING POP-UP MODAL --- */
+        .modal {
+            display: none; 
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.6);
+            animation: fadeIn 0.4s; /* Animasi lebih lambat */
+            /* Menggunakan flexbox untuk penempatan di tengah (lebih baik dari margin: auto) */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: #fff;
+            /* Hapus margin: 15% auto; karena sudah menggunakan flexbox */
+            padding: 30px;
+            border-radius: 12px;
+            width: 90%; /* Lebih responsif */
+            max-width: 480px; /* Lebar maksimum sedikit diperbesar */
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+            position: relative;
+            text-align: center;
+            animation: slideIn 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Kurva animasi yang lebih baik */
+        }
+
+        .close-btn {
+            color: #aaa;
+            /* Perbaikan: pindahkan float dan ganti menjadi position absolute untuk kontrol yang lebih baik */
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 30px; /* Ukuran lebih besar */
+            font-weight: normal; 
+            line-height: 1; /* Perbaiki penempatan vertikal */
+            transition: color 0.3s;
+            z-index: 10; /* Pastikan tombol di atas konten */
+        }
+        .close-btn:hover,
+        .close-btn:focus {
+            color: #ff69b4;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        #modal-body p {
+            font-size: 1.1em; /* Sedikit dikecilkan agar lebih mudah dibaca */
+            line-height: 1.6;
+            font-weight: 400;
+            margin: 15px 0; /* Margin lebih besar */
+            /* Transisi untuk pesan baru */
+            animation: textFadeIn 0.5s ease-in;
+        }
+
+        /* Gaya Khusus untuk Hadiah */
+        .hadiah-konten {
+            padding: 20px;
+            border: 3px solid #ff69b4; /* Solid, bukan dashed */
+            border-radius: 12px;
+            background-color: #fff0f5;
+            box-shadow: 0 0 15px rgba(255, 105, 180, 0.3);
+        }
+
+        .hadiah-konten h2 {
+            color: #d9534f;
+            font-size: 2em; 
+            margin-bottom: 15px;
+            animation: bounce 1.5s infinite; /* Animasi lebih lambat */
+        }
+        .hadiah-konten a {
+            color: #007bff;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s;
+            display: inline-block;
+            margin-top: 10px;
+            word-break: break-all; /* Agar link panjang tidak merusak layout */
+        }
+        .hadiah-konten a:hover {
+            color: #ff69b4;
+            text-decoration: underline;
+        }
+        .hadiah-konten .detail-hadiah {
+            font-size: 1em;
+            word-break: break-all;
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #f7f7f7;
+            border-radius: 5px;
+            display: inline-block;
+            max-width: 100%;
+        }
+
+
+        /* Animasi */
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-15px);} /* Jarak bounce lebih jauh */
+            60% {transform: translateY(-7px);}
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideIn {
+            from { transform: scale(0.7) translateY(50px); opacity: 0; }
+            to { transform: scale(1) translateY(0); opacity: 1; }
+        }
+        @keyframes textFadeIn {
+             from { opacity: 0; transform: translateY(10px); }
+             to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsif Sederhana */
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2.5em;
+            }
+            button {
+                font-size: 1.2em;
+            }
+            .modal-content {
+                margin: 5% auto; /* Sesuaikan sedikit untuk layar kecil */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Ada Pesan Spesial Untuk Ade</h1>
+        <p>Halo Ade. Klik di bawah ini untuk memulai membaca ucapan ulang tahun dari orang tersayang Ade. Ade harus menutup satu pop-up untuk memunculkan yang berikutnya 😉</p>
+        
+        <button id="btn-buka">Mulai Membaca Sekarang</button>
+    </div>
+
+    <div id="ulangTahunModal" class="modal">
+      <div class="modal-content">
+        <span class="close-btn" id="close-btn-id" role="button" aria-label="Tutup dan Lanjutkan">&times;</span>
+        <div id="modal-body">
+        </div>
+        <p style="margin-top: 25px; color: #5cb85c; font-size: 1em; font-weight: 600;" id="info-lanjutan"></p>
+      </div>
+    </div>
+    
+    <script>
+        // --- DATA KONFIGURASI ---
+        const namaPenerima = "Ade"; 
+        const namaPengirim = "Pasangan Ade hehehe"; 
+        
+        // Pesan berurutan
+        const pesanBerurutan = [
+            { type: 'ucapan', teks: `Hai ${namaPenerima}. Ssstt... Hari ini hari spesial Ade, kan? 🤫` },
+            { type: 'ucapan', teks: `Tentu saja! **Selamat Ulang Tahun yang ke-20 ya!** 🥳` }, /* Tambahan placeholder */
+            { type: 'ucapan', teks: `Bersamamu, perjalanan hidup terasa lebih indah dan bermakna. Aku bersyukur kita tumbuh dan belajar bersama, karena kamu adalah zona nyaman dan pelabuhan terbaikku di tengah hiruk pikuk dunia.` },
+            { type: 'ucapan', teks: `Setiap detik bersamamu adalah anugerah. Denganmu, masa depan terasa seperti melodi terindah yang tak sabar ku dengarkan.` },
+            { type: 'ucapan', teks: `Kamu adalah bagian diriku yang hilang, 'puzzle' yang dikirim Tuhan untuk membuatku utuh. Terima kasih telah mencintaiku apa adanya dan membimbingku menjadi versi terbaik dari diriku.` },
+            { type: 'ucapan', teks: `Selamat menapaki babak baru! Semoga Ade semakin bijaksana, menemukan kedamaian hati, dan diberi kekuatan serta keberanian untuk mengejar semua impian Ade. Semoga segala cita-cita tertinggi tercapai dan kebahagiaan sejati senantiasa menyertai. Mas berharap Tuhan selalu melimpahkan kesehatan, rahmat, dan perlindungan-Nya dalam hidup Ade, agar kita bisa terus berbagi cerita dan cinta hingga waktu yang menua.` },
+            { type: 'ucapan', teks: `Terima kasih karena telah menjadi alasan terbesarku untuk bahagia. Tak peduli badai apa pun yang datang, ingatlah bahwa aku adalah tempatmu kembali. Komitmenku takkan pernah pudar: Aku siap menua bersamamu, menyaksikan setiap kerutan, dan merayakan setiap kemenangan. Cintaku padamu adalah janji abadi untuk menjagamu, mencintaimu, dan menemanimu, tanpa batas dan selamanya.` },
+            { type: 'ucapan', teks: `Nikmati setiap detik usiamu yang baru. Aku berharap kejutan kecil ini membawa keceriaan ekstra di hari spesialmu. Meskipun kartu digital ini sederhana, ketahuilah bahwa ini adalah ungkapan kecil dariku yang mencintaimu dengan segenap jiwa. Setiap kata di dalamnya ditulis dari lubuk hati yang paling dalam. Semoga pesan ini meninggalkan jejak senyum yang manis di hatimu. Aku mencintaimu lebih dari kata-kata. Engkaulah duniaku, dan cintaku padamu takkan pernah pudar, bagai purnama yang selalu kembali. Love you to the moon and back! 💖 Dari **${namaPengirim}**` },
+            
+            // --- POP-UP HADIAH BARU ---
+            { 
+                type: 'hadiah', 
+                teks: `Sebagai penutup rangkaian kata-kata cinta ini, ada **Hadiah Spesial** untuk Ade!`,
+                // Perbaikan: Ubah hadiah_detail menjadi link yang bisa diklik
+                hadiah_link: `https://id.shp.ee/UZFisCq`,
+                hadiah_teks: `(Klik untuk melihat hadiahnya!)`
+            }
+        ];
+
+        // --- REFERENSI DOM & VARIABEL GLOBAL ---
+        let indexPesanSaatIni = 0;
+        const modal = document.getElementById("ulangTahunModal");
+        const btnBuka = document.getElementById("btn-buka");
+        const closeBtn = document.getElementById("close-btn-id");
+        const modalBody = document.getElementById("modal-body");
+        const infoLanjutan = document.getElementById("info-lanjutan");
+
+        // --- FUNGSI UTAMA ---
+
+        function buatKontenPesan(data) {
+            // Perbaikan: Ganti * menjadi <b> (Markdown) untuk format teks
+            const teksFormatted = data.teks.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>');
+
+            if (data.type === 'hadiah') {
+                return `
+                    <div class="hadiah-konten">
+                        <h2>🎉 SURPRISE HADIAH! 🎉</h2>
+                        <p>${teksFormatted}</p>
+                        <div class="detail-hadiah">
+                           <a href="${data.hadiah_link}" target="_blank" rel="noopener noreferrer">
+                              <i style="font-style: normal; margin-right: 5px;">🎁</i> ${data.hadiah_teks}
+                           </a>
+                        </div>
+                    </div>
+                `;
+            } else {
+                return `<p>${teksFormatted}</p>`;
+            }
+        }
+        
+        function tampilkanPopUpBerikutnya() {
+            // Logika Selesai
+            if (indexPesanSaatIni >= pesanBerurutan.length) {
+                // Sembunyikan modal dengan animasi fade out
+                modal.style.animation = "fadeOut 0.3s";
+                modal.style.opacity = 0;
+                setTimeout(() => {
+                    modal.style.display = "none";
+                    modal.style.opacity = 1; // Reset opacity
+                    modal.style.animation = "fadeIn 0.4s"; // Reset animation
+                }, 300);
+                
+                // Aktifkan tombol Baca Ulang
+                btnBuka.innerText = "❤️ Baca Ulang Pesan Sekarang! ❤️";
+                btnBuka.disabled = false;
+                
+                return;
+            }
+
+            const pesanData = pesanBerurutan[indexPesanSaatIni];
+            
+            // 1. Isi konten modal
+            modalBody.innerHTML = buatKontenPesan(pesanData);
+            
+            // 2. Tampilkan info navigasi
+            const sisa = pesanBerurutan.length - (indexPesanSaatIni + 1);
+            
+            if (pesanData.type === 'hadiah') {
+                 infoLanjutan.innerText = `Ini adalah kejutan terakhir! Klik (✅) untuk menutup.`;
+                 closeBtn.innerHTML = '✅';
+                 closeBtn.style.color = '#28a745'; // Warna hijau untuk tombol selesai
+            }
+            else if (sisa > 0) {
+                infoLanjutan.innerText = `Pesan ke-${indexPesanSaatIni + 1} dari ${pesanBerurutan.length}. Klik (X) untuk melanjutkan.`;
+                closeBtn.innerHTML = '&times;'; 
+                closeBtn.style.color = '#aaa'; // Reset warna
+            } else {
+                // Ini akan menangani kasus jika 'hadiah' bukan elemen terakhir (walaupun saat ini di akhir)
+                infoLanjutan.innerText = `Pesan Terakhir (${pesanBerurutan.length}/${pesanBerurutan.length}). Klik (✅) untuk Selesai.`;
+                closeBtn.innerHTML = '✅'; 
+                closeBtn.style.color = '#28a745';
+            }
+            
+            // 3. Tampilkan modal (jika belum terlihat)
+            modal.style.display = "flex"; // Gunakan flex untuk penempatan di tengah
+            
+            // 4. Lanjutkan index ke pesan berikutnya
+            indexPesanSaatIni++;
+        }
+        
+        function tutupDanLanjutkan() {
+            // Sembunyikan modal dengan animasi fade out sebelum melanjutkan
+             modal.style.animation = "fadeOut 0.3s";
+             modal.style.opacity = 0;
+
+            setTimeout(() => {
+                modal.style.display = "none";
+                modal.style.opacity = 1; // Reset opacity untuk pop-up berikutnya
+                modal.style.animation = "fadeIn 0.4s"; // Reset animation
+                tampilkanPopUpBerikutnya();
+            }, 300); // Tunggu sampai animasi fade out selesai
+        }
+
+        // --- PENGATUR EVENT LISTENER ---
+        
+        // Memastikan modal tidak ditampilkan saat halaman dimuat
+        modal.style.display = "none";
+
+        btnBuka.onclick = function() {
+            btnBuka.disabled = true;
+            btnBuka.innerText = "RANGKAIAN DIMULAI...";
+            indexPesanSaatIni = 0; 
+            closeBtn.innerHTML = '&times;'; 
+            closeBtn.style.color = '#aaa'; // Reset warna
+            tampilkanPopUpBerikutnya();
+        }
+
+        closeBtn.onclick = tutupDanLanjutkan;
+
+        // Penanganan klik di luar modal (modal.style.display harus diubah menjadi "flex" di CSS)
+        window.onclick = function(event) {
+          if (event.target == modal) {
+            tutupDanLanjutkan();
+          }
+        }
+        
+        // Penanganan keyboard ESC
+        document.addEventListener('keydown', function(event) {
+            if (event.key === "Escape" && modal.style.display === "flex") {
+                tutupDanLanjutkan();
+            }
+        });
+    </script>
+
+</body>
+</html>
